@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adithya Hostel - Manage Room</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* 🌸 Body & background */
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe6f0, #ffd9e6); /* soft pink gradient */
+      padding: 20px;
+      color: #4a2a38;
+    }
+
+    /* Glassmorphic card */
+    .register-card {
+      background: #ffffff; /* white card */
+      border: 1px solid #ffc0d1; /* light pink border */
+      border-radius: 18px;
+      padding: 25px 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(255, 192, 209, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .register-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(255, 192, 209, 0.5);
+    }
+
+    h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #e75480; /* darker pink heading */
+    }
+
+    label {
+      color: #4a2a38;
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+    }
+
+    .form-control, .form-select, textarea {
+      font-size: 0.85rem;
+      border: 1px solid #ffc0d1;
+      border-radius: 8px;
+      background: #fff0f5; /* very light pink */
+      color: #4a2a38;
+      padding: 8px 10px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control::placeholder, textarea::placeholder {
+      color: rgba(74, 42, 56, 0.6);
+    }
+
+    .form-control:focus, .form-select:focus, textarea:focus {
+      border-color: #e75480;
+      box-shadow: 0 0 8px rgba(231, 84, 128, 0.3);
+      outline: none;
+      background: #ffe6f0;
+    }
+
+    option {
+      color: #4a2a38;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #e75480, #ff99bb);
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px;
+      color: #fff;
+      transition: all 0.3s ease;
+      width: 100%;
+      box-shadow: 0 3px 10px rgba(231, 84, 128, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(231, 84, 128, 0.5);
+      background: linear-gradient(90deg, #ff99bb, #e75480);
+    }
+
+    textarea { resize: none; }
+
+    @media (max-width: 576px) {
+      .register-card { padding: 20px 15px; max-width: 95%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-card">
+    <h3>Adithya Hostel - Manage Room</h3>
+    <form method="POST">
+      {% csrf_token %}
+      <div class="mb-2">
+        <label>Room Number</label>
+        <input type="text" name="room_number" class="form-control" required placeholder="Enter room number">
+      </div>
+
+      <div class="mb-2">
+        <label>Room Type</label>
+        <select name="room_type" class="form-select" required>
+          <option value="">Select Room Type</option>
+          <option value="Single">Single</option>
+          <option value="Double">Double</option>
+          <option value="Triple">Triple</option>
+          <option value="Dormitory">Dormitory</option>
+        </select>
+      </div>
+
+      <div class="mb-2">
+        <label>Capacity</label>
+        <input type="number" name="capacity" class="form-control" value="1" min="1" required>
+      </div>
+
+      <div class="mb-2">
+        <label>Occupied</label>
+        <input type="number" name="occupied" class="form-control" value="0" min="0" required>
+      </div>
+
+      <div class="mb-2">
+        <label>Floor</label>
+        <input type="text" name="floor" class="form-control" placeholder="Enter floor number">
+      </div>
+
+      <div class="mb-3">
+        <label>Description</label>
+        <textarea name="description" class="form-control" rows="2" placeholder="Enter room details"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Save Room</button>
+    </form>
+  </div>
+</body>
+</html>

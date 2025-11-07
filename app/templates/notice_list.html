@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adithya Hostel Notices</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffe5d9, #ffd6b8); /* soft peach gradient */
+      color: #5c3d2e;
+      min-height: 100vh;
+      margin: 0;
+      padding: 60px 0;
+    }
+
+    h2 {
+      text-align: center;
+      font-weight: 600;
+      color: #ff7f50; /* coral/peach heading */
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+      text-shadow: 0 0 6px rgba(255, 127, 80, 0.3);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: #ffffff; /* white card */
+      border: 1px solid #ffb88c; /* light peach border */
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(255, 127, 80, 0.3);
+      border-color: #ff7f50;
+    }
+
+    .card-title {
+      color: #ff7f50; /* coral/peach title */
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      color: #5c3d2e;
+      margin-bottom: 12px;
+    }
+
+    .text-muted {
+      color: #a67c52 !important; /* muted text in brownish tone */
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>🏫 Adithya Hostel Announcements & Notices</h2>
+    <div class="row">
+      {% for notice in notices %}
+      <div class="col-md-6 mb-4">
+        <div class="card p-4">
+          <h5 class="card-title">{{ notice.title }}</h5>
+          <p class="card-text">{{ notice.message }}</p>
+          <small class="text-muted">
+            Posted by {{ notice.posted_by }} on {{ notice.date_posted|date:"M d, Y h:i A" }}
+          </small>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center">No notices available right now.</p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
